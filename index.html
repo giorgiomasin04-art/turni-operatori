@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#102a43" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Turni Operatori</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">IL MIO CALENDARIO</p>
+          <h1>Turni Operatori</h1>
+          <label class="person-picker" for="personSelect">Visualizza i turni di
+            <select id="personSelect" aria-label="Scegli un collega"></select>
+          </label>
+        </div>
+        <button class="avatar" id="profileButton" aria-label="Apri impostazioni profilo">GM</button>
+      </header>
+
+      <section class="month-controls" aria-label="Navigazione calendario">
+        <button class="round-button" id="previousMonth" aria-label="Mese precedente">‹</button>
+        <button class="month-title" id="monthTitle" aria-label="Scegli mese"></button>
+        <button class="round-button" id="nextMonth" aria-label="Mese successivo">›</button>
+      </section>
+
+      <section class="summary" id="summary"></section>
+
+      <section class="calendar-card" aria-label="Calendario dei turni">
+        <div class="weekdays" aria-hidden="true">
+          <span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span>
+        </div>
+        <div class="calendar" id="calendar"></div>
+      </section>
+
+      <section class="legend" aria-label="Legenda colori">
+        <p>Fasce orarie</p>
+        <div id="legendItems"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Menu principale">
+      <button class="nav-item active" data-panel="calendarPanel"><span>▦</span>Calendario</button>
+      <button class="nav-item" data-panel="importPanel"><span>⇧</span>Importa</button>
+      <button class="nav-item" data-panel="profilePanel"><span>◉</span>Profilo</button>
+    </nav>
+
+    <dialog id="dayDialog" class="sheet">
+      <div class="sheet-handle"></div>
+      <div id="dayDetail"></div>
+      <button class="close-button" id="closeDayDialog">Chiudi</button>
+    </dialog>
+
+    <dialog id="importDialog" class="sheet">
+      <div class="sheet-handle"></div>
+      <h2>Importa programmazione</h2>
+      <p class="muted">Carica il PDF ricevuto dall'ufficio, oppure un file CSV o JSON. I dati restano sul tuo telefono.</p>
+      <label class="upload-zone" for="scheduleFile">
+        <input id="scheduleFile" type="file" accept=".pdf,.csv,.json,application/pdf,text/csv,application/json" />
+        <strong>Scegli il file dei turni</strong>
+        <span>PDF, CSV o JSON</span>
+      </label>
+      <details>
+        <summary>Formato CSV</summary>
+        <code>data,nome,matricola,codice,inizio,fine,servizio</code>
+        <p class="muted">Esempio: 2027-01-04,Mario Rossi,123,VIG001,07:00,13:00,Mestre pattuglia</p>
+      </details>
+      <p class="muted pdf-note">Per i PDF esportati dalla programmazione, l'app legge nominativi, matricole, servizi e orari. Se un PDF e' una scansione fotografica, occorre usare il CSV.</p>
+      <p id="importMessage" class="import-message" role="status"></p>
+      <section class="storage-panel" aria-labelledby="storageTitle">
+        <div>
+          <h3 id="storageTitle">Archivio sul dispositivo</h3>
+          <p id="storageUsage" class="muted">Calcolo dello spazio disponibile...</p>
+        </div>
+        <button class="storage-button" id="requestStorage" type="button">Conserva i file</button>
+      </section>
+      <div id="storedFiles" class="stored-files" aria-live="polite"></div>
+      <button class="close-button" id="closeImportDialog">Chiudi</button>
+    </dialog>
+
+    <dialog id="profileDialog" class="sheet">
+      <div class="sheet-handle"></div>
+      <h2>Il tuo profilo</h2>
+      <form id="profileForm">
+        <label>Nome<input id="profileName" required /></label>
+        <label>Matricola<input id="profileId" required /></label>
+        <button class="primary-button" type="submit">Salva profilo</button>
+      </form>
+      <button class="close-button" id="closeProfileDialog">Chiudi</button>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

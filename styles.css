@@ -26,3 +26,8 @@ h1 { margin:0; font-size:28px; letter-spacing:-.04em; }
 .pdf-note { margin:14px 0 0; font-size:12px; }
 .storage-panel { display:flex; gap:12px; align-items:center; justify-content:space-between; margin-top:18px; padding:14px; border-radius:14px; background:#f0f5fa; }.storage-panel h3 { margin:0 0 4px; font-size:14px; }.storage-panel p { margin:0; font-size:12px; }.storage-button { flex:0 0 auto; padding:9px 10px; border:0; border-radius:9px; color:white; background:#2f80ed; font-size:12px; font-weight:800; }.stored-files { display:grid; gap:8px; margin-top:10px; }.stored-file { display:flex; gap:10px; align-items:center; justify-content:space-between; padding:10px 2px; border-bottom:1px solid #d9e2ec; }.stored-file p { margin:0; color:#486581; font-size:12px; }.stored-file b { display:block; overflow:hidden; max-width:220px; color:#102a43; font-size:13px; text-overflow:ellipsis; white-space:nowrap; }.delete-file { border:0; color:#c0394b; background:transparent; font-size:12px; font-weight:800; }
 @media (max-width:380px){ .day { min-height:61px; }.shift-label{font-size:7px}.calendar-card{padding-right:4px;padding-left:4px} }
+.team li { margin:8px 0; }
+.coworker-service { display:block; margin-top:2px; color:#627d98; font-size:12px; }
+.file-hint { margin:9px 2px 0; color:#627d98; font-size:11px; line-height:1.4; }
+.delete-file,.clear-files { border:0; color:#c0394b; background:transparent; font-size:12px; font-weight:800; }
+.clear-files { width:100%; margin-top:8px; padding:8px; border:1px solid #f3c3cd; border-radius:9px; }
